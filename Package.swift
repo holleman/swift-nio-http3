@@ -36,6 +36,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-nio-extras.git", from: "1.22.0"),
         .package(url: "https://github.com/apple/swift-nio-quic-helpers.git", .upToNextMinor(from: "0.1.2")),
         .package(url: "https://github.com/apple/swift-nio-quic.git", .upToNextMinor(from: "0.6.0")),
+        .package(url: "https://github.com/apple/swift-network-evolution", .upToNextMinor(from: "0.4.0")),
     ],
     targets: [
         .target(
@@ -67,13 +68,14 @@ let package = Package(
         .target(
             name: "QPACK",
             dependencies: [
+                .product(name: "SwiftNetwork", package: "swift-network-evolution"),
                 .product(name: "NIOCore", package: "swift-nio"),
                 .product(name: "NIOQUICHelpers", package: "swift-nio-quic-helpers"),
                 .product(name: "DequeModule", package: "swift-collections"),
                 .product(name: "HeapModule", package: "swift-collections"),
                 .product(name: "HTTPTypes", package: "swift-http-types"),
             ],
-            swiftSettings: swiftSettings
+            swiftSettings: swiftSettings + [.enableExperimentalFeature("Lifetimes")]
         ),
         .testTarget(
             name: "HTTP3Tests",
@@ -111,13 +113,14 @@ let package = Package(
         .testTarget(
             name: "QPACKTests",
             dependencies: [
+                .product(name: "SwiftNetwork", package: "swift-network-evolution"),
                 .target(name: "QPACK"),
                 .product(name: "HTTPTypes", package: "swift-http-types"),
                 .product(name: "NIOCore", package: "swift-nio"),
                 .product(name: "NIOQUICHelpers", package: "swift-nio-quic-helpers"),
                 .product(name: "DequeModule", package: "swift-collections"),
             ],
-            swiftSettings: swiftSettings
+            swiftSettings: swiftSettings + [.enableExperimentalFeature("Lifetimes")]
         ),
         .testTarget(
             name: "H3IntegrationTests",
